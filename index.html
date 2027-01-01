@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SiteChasseur — Tableau de bord</title>
+<meta name="description" content="SiteChasseur : trouvez des entreprises locales sans site et générez leur aperçu.">
+<meta name="theme-color" content="#0D2B52">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="2.3"/><path d="M12 2.4v3.1M12 18.5v3.1M2.4 12h3.1M18.5 12h3.1"/></svg>
+      </span>
+      <span class="brand-text"><strong>SiteChasseur</strong><small>Prospection locale</small></span>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-icon" id="btnBackup" type="button" aria-label="Sauvegarde des données" title="Sauvegarde">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 19.5h16"/></svg>
+      </button>
+      <button class="btn btn-primary" id="btnAdd" type="button">+ Ajouter<span class="hide-sm">&nbsp;un prospect</span></button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="overview">
+    <p class="kicker">Tableau de bord</p>
+    <h1>Prospects à Bayonne</h1>
+    <p class="sub">Les entreprises repérées sans site propre. Ouvrez une fiche pour ajuster ses informations, générer son aperçu et le message de prospection à 390 €.</p>
+    <div class="stats" aria-label="Résumé">
+      <div class="stat total"><b id="statTotal">0</b><span>Prospects</span></div>
+      <div class="stat verified"><b id="statVerified">0</b><span>Sans site confirmé</span></div>
+      <div class="stat preview"><b id="statPreview">0</b><span>Aperçus créés</span></div>
+      <div class="stat sold"><b id="statSold">0</b><span>Vendus</span></div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.3"/><path d="m16 16 4.2 4.2"/></svg>
+      <input id="searchInput" type="search" autocomplete="off" placeholder="Rechercher un nom, un métier, un numéro…">
+    </label>
+  </div>
+  <div class="filters" id="filters" role="tablist" aria-label="Filtrer par statut"></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden><strong>Aucun prospect ne correspond</strong>Modifiez la recherche ou choisissez un autre filtre.</div>
+</main>
+
+<div class="overlay" id="editorOverlay" hidden>
+  <section class="editor" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
+    <header class="editor-head">
+      <button class="icon-btn" type="button" data-action="close-editor" aria-label="Fermer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+      <div class="editor-headtext"><span id="editorKicker">Fiche prospect</span><h2 id="editorTitle">Prospect</h2></div>
+      <a class="web-check" id="editorWebCheck" href="#" target="_blank" rel="noopener">Vérifier sur le web ↗</a>
+    </header>
+    <div class="editor-body" id="editorBody"></div>
+  </section>
+</div>
+
+<div class="overlay center" id="backupOverlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="backupTitle">
+    <h2 id="backupTitle">Sauvegarde</h2>
+    <p>Vos prospects et vos aperçus sont enregistrés dans ce navigateur. Exportez un fichier pour les retrouver ou les importer sur un autre appareil.</p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" id="btnExport" type="button">Exporter mes données</button>
+      <button class="btn btn-soft" id="btnImport" type="button">Importer un fichier</button>
+    </div>
+    <input type="file" id="importFile" accept=".json,application/json" hidden>
+    <p class="small-note">L’import remplace les données actuellement présentes sur cet appareil.</p>
+    <div style="text-align:right;margin-top:14px"><button class="btn btn-soft btn-sm" type="button" data-action="close-backup">Fermer</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="app.js"></script>
+</body>
+</html>
