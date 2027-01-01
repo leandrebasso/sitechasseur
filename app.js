@@ -292,8 +292,7 @@
     els.editorOverlay.hidden = false;
     document.body.classList.add('no-scroll');
     renderEditor();
-    var ed = els.editorOverlay.querySelector('.editor');
-    if (ed) ed.scrollTop = 0;
+    els.editorBody.scrollTop = 0;
   }
   function closeEditor() {
     els.editorOverlay.hidden = true;
