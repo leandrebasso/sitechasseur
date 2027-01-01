@@ -54,7 +54,7 @@
 
   var SEED = [
     { id: 'au-pti-bistro', name: "Au p'ti bistro", trade: 'restaurant', model: 'restaurant', city: 'Bayonne', phone: '05 59 59 09 65', address: '9 Quai Amiral Dubourdieu, 64100 Bayonne', hours: '', reviews: 2759, rating: 4.5, score: 10, status: 'a_verifier' },
-    { id: 'ur-beroa', name: 'Ur Beroa', trade: 'plombier', model: 'plombier', city: 'Bayonne', phone: '07 86 80 66 42', address: '5 Rue du Canal, 64100 Bayonne', hours: '', reviews: 114, rating: 4.9, score: 10, status: 'ecarte', siteUrl: 'https://raphael-pacou-plomberie.com/', siteNote: 'Site propre trouvé : raphael-pacou-plomberie.com' },
+    { id: 'ur-beroa', name: 'Ur Beroa', trade: 'plombier', model: 'plombier', city: 'Bayonne', phone: '07 86 80 66 42', address: '5 Rue du Canal, 64100 Bayonne', hours: '', reviews: 114, rating: 4.9, score: 10, status: 'ecarte', siteUrl: 'https://raphael-pacou-plomberie.com/', siteNote: 'Site propre trouvé' },
     { id: 'trek-elec', name: 'Trek elec', trade: 'electricien', model: 'electricien', city: 'Bayonne', phone: '07 66 24 46 91', address: 'Av. de Sainte-Croix, 64100 Bayonne', hours: '', reviews: 50, rating: 5, score: 10, status: 'a_verifier' },
     { id: 'bar-du-marche', name: 'Bar du Marché', trade: 'restaurant', model: 'restaurant', city: 'Bayonne', phone: '05 59 59 22 66', address: '39 Rue des Basques, 64100 Bayonne', hours: '', reviews: 895, rating: 4.5, score: 9.5, status: 'a_verifier' },
     { id: 'patxamama', name: 'Patxamama', trade: 'restaurant', model: 'restaurant', city: 'Bayonne', phone: '05 59 59 11 88', address: '7 Rue Port de Castets, 64100 Bayonne', hours: '', reviews: 710, rating: 4.8, score: 9.5, status: 'a_verifier' },
