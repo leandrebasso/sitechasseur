@@ -1,0 +1,14 @@
+{
+  "name": "SiteChasseur",
+  "short_name": "SiteChasseur",
+  "description": "Tableau de bord et générateur d'aperçus pour les entreprises locales sans site.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F3F6FB",
+  "theme_color": "#0D2B52",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
