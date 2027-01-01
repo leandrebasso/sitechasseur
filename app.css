@@ -285,8 +285,8 @@ h1{margin:8px 0 6px;font-size:clamp(30px,4.6vw,44px);line-height:1.05;letter-spa
   .p-card{padding:16px;border-radius:19px}
   .editor{width:100%;border-radius:0;animation:slideUp .24s cubic-bezier(.22,.8,.3,1) both}
   .editor-body{padding:18px 16px 0}
-  .editor-head{padding:12px 14px}
-  .web-check{display:none}
+  .editor-head{padding:12px 14px;gap:9px}
+  .web-check{font-size:10.5px;padding:6px 7px}
   .form-grid{grid-template-columns:1fr}
   .form-grid .full{grid-column:auto}
   .editor-foot .btn{flex:1 1 auto}
