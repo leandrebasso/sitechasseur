@@ -33,7 +33,7 @@ button{font:inherit}
 .top-call svg{width:16px;height:16px}
 
 /* hero */
-.hero{position:relative;overflow:hidden;background:radial-gradient(900px 480px at 86% 6%,rgba(255,255,255,.16),transparent 62%),linear-gradient(155deg,var(--primary) 0%,var(--primary-700) 50%,var(--primary-900) 100%);color:var(--on-primary);padding:58px 0 78px}
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 480px at 86% 6%,rgba(255,255,255,.16),transparent 62%),linear-gradient(155deg,var(--primary) 0%,var(--primary-700) 50%,var(--primary-900) 100%);color:#fff;padding:58px 0 78px}
 .hero.has-trust{padding-bottom:96px}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 88%,rgba(255,255,255,.08),transparent 36%)}
 .hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
@@ -94,7 +94,7 @@ h2{margin:10px 0 0;font-size:clamp(30px,4.2vw,44px);line-height:1.08;letter-spac
 .zone-rings span:nth-child(1){inset:0;background:var(--primary-50)}
 .zone-rings span:nth-child(2){inset:34px;background:#fff;border-color:var(--primary-100)}
 .zone-rings span:nth-child(3){inset:72px;background:var(--primary);border-color:var(--primary);box-shadow:0 16px 34px rgba(8,27,54,.22)}
-.zone-rings svg{position:relative;z-index:1;width:46px;height:46px;color:#fff}
+.zone-rings svg{position:relative;z-index:1;width:46px;height:46px;color:var(--on-primary)}
 .zone-city{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:750;box-shadow:0 8px 20px rgba(11,27,52,.10);white-space:nowrap}
 
 /* contact */
@@ -235,6 +235,7 @@ body.tpl-commerce .hero{background:radial-gradient(800px 500px at 90% 0%,rgba(25
     root.setProperty('--primary-700', mix(col, '#07111F', 0.32));
     root.setProperty('--primary-900', mix(col, '#07111F', 0.56));
     root.setProperty('--primary-ink', lum(col) > 0.55 ? mix(col, '#07111F', 0.5) : col);
+    root.setProperty('--on-primary', lum(col) > 0.58 ? '#07111F' : '#FFFFFF');
     root.setProperty('--primary-100', mix(col, '#FFFFFF', 0.82));
     root.setProperty('--primary-50', mix(col, '#FFFFFF', 0.94));
     document.body.className = 'tpl-' + model;
