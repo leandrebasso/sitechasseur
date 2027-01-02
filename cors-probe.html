@@ -1,0 +1,35 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Sonde CORS SiteChasseur</title><body style="font-family:monospace;white-space:pre-wrap"><h1>Sonde CORS</h1><pre id="out">test en cours…</pre><script>
+var out = document.getElementById('out');
+function log(s){ out.textContent += '\n' + s; }
+(async function(){
+  try {
+    var r = await fetch('https://places.googleapis.com/v1/places:searchText', {
+      method: 'POST',
+      headers: { 'Content-Type':'application/json', 'X-Goog-Api-Key':'AIzaCLEFACTICE', 'X-Goog-FieldMask':'places.id,places.displayName,places.formattedAddress,places.nationalPhoneNumber,places.websiteUri,places.rating,places.userRatingCount,places.regularOpeningHours,places.location,nextPageToken' },
+      body: JSON.stringify({ textQuery:'plombier Bayonne France', languageCode:'fr', regionCode:'FR', pageSize:20 })
+    });
+    var t = await r.text();
+    log('== PLACES REST | HTTP ' + r.status + ' | lisible: OUI');
+    log(t.slice(0, 700));
+  } catch(e) { log('== PLACES REST | ECHEC: ' + e.name + ' — ' + e.message); }
+
+  try {
+    var r2 = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method:'POST',
+      headers:{ 'Content-Type':'application/json', 'Authorization':'Bearer gsk_clefactive' },
+      body: JSON.stringify({ model:'openai/gpt-oss-120b', messages:[{role:'user',content:'Reponds OK'}], max_completion_tokens:64, reasoning_effort:'low' })
+    });
+    var t2 = await r2.text();
+    log('== GROQ | HTTP ' + r2.status + ' | lisible: OUI');
+    log(t2.slice(0, 500));
+  } catch(e) { log('== GROQ | ECHEC: ' + e.name + ' — ' + e.message); }
+
+  try {
+    var r3 = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent('5 Rue du Canal, 64100 Bayonne, France'), { headers:{ 'Accept':'application/json' } });
+    var t3 = await r3.text();
+    log('== NOMINATIM | HTTP ' + r3.status + ' | lisible: OUI');
+    log(t3.slice(0, 300));
+  } catch(e) { log('== NOMINATIM | ECHEC: ' + e.name + ' — ' + e.message); }
+  log('== FIN');
+})();
+</script></body></html>
