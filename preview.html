@@ -16,7 +16,7 @@ a{color:inherit}
 h1,h2,h3,p,figure,ol,ul{margin:0;padding:0}
 ol,ul{list-style:none}
 iframe{border:0}
-.site{--paper:#F4EFE4;--ink:#17150F;--muted:rgba(23,21,15,.64);--rule:rgba(23,21,15,.18);position:relative;max-width:1400px;margin:0 auto;overflow-x:hidden;background:var(--bg);color:var(--fg);font-family:var(--font-body);min-height:100vh}
+.site{--paper:#F4EFE4;--ink:#17150F;--muted:rgba(23,21,15,.64);--rule:rgba(23,21,15,.18);--pad:clamp(20px,4.5vw,68px);position:relative;max-width:1400px;margin:0 auto;overflow-x:hidden;background:var(--bg);color:var(--fg);font-family:var(--font-body);min-height:100vh}
 .f-label{font-family:var(--font-label,var(--font-body));font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;line-height:1.4}
 .hd{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 20px;padding:22px var(--pad);border-bottom:1px solid var(--rule)}
 .hd-brand{font-family:var(--font-body);font-weight:700;letter-spacing:-.01em;text-decoration:none;font-size:clamp(17px,1.6vw,21px);line-height:1.15}
@@ -313,7 +313,7 @@ iframe{border:0}
     var rev = Number(d.r) > 0 ? Number(d.r) : 0;
     var rating = fmtRating(d.g);
     var services = (Array.isArray(d.s) ? d.s : []).map(function (x) { return String(x).trim(); }).filter(Boolean).slice(0, 6);
-    var title = String(d.t || '').trim() || name;
+    var title = String(d.t || '').trim() || (variant === 2 ? HEADINGS[model] : name);
     var lead = String(d.d || '').trim();
     if (!lead && services.length) lead = joinFr(services) + (city ? ' à ' + city : '') + '.';
     var street = streetOf(address);
