@@ -24,6 +24,8 @@ h1,h2,h3,p{margin:0}
 .nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
 .nav a:hover,.nav button:hover{color:var(--ink)}
 .nav .backup-link{color:var(--ink)}
+.nav .nav-add{background:var(--ink);color:var(--paper);border:1.5px solid var(--ink);padding:8px 13px;font-size:13px;line-height:1.1}
+.nav .nav-add:hover{background:var(--accent);border-color:var(--accent);color:#FFF7EC}
 
 .page{max-width:1180px;margin:0 auto;padding:30px 20px 90px}
 .intro{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(220px,.55fr);gap:28px 56px;align-items:end;margin-bottom:34px}
