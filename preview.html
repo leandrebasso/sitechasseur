@@ -313,7 +313,7 @@ iframe{border:0}
     var rev = Number(d.r) > 0 ? Number(d.r) : 0;
     var rating = fmtRating(d.g);
     var services = (Array.isArray(d.s) ? d.s : []).map(function (x) { return String(x).trim(); }).filter(Boolean).slice(0, 6);
-    var title = String(d.t || '').trim() || (trade + (city ? ' à ' + city : ''));
+    var title = String(d.t || '').trim() || name;
     var lead = String(d.d || '').trim();
     if (!lead && services.length) lead = joinFr(services) + (city ? ' à ' + city : '') + '.';
     var street = streetOf(address);
