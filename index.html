@@ -3,61 +3,142 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SiteChasseur — Tableau de bord</title>
-<meta name="description" content="SiteChasseur : trouvez des entreprises locales sans site et générez leur aperçu.">
-<meta name="theme-color" content="#0D2B52">
+<title>SiteChasseur — Prospection locale</title>
+<meta name="description" content="SiteChasseur : recherchez les entreprises locales sans site propre, notez-les et générez leur aperçu de site.">
+<meta name="theme-color" content="#F3EEE4">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<header class="topbar">
-  <div class="wrap topbar-inner">
-    <div class="brand">
-      <span class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.2"/><circle cx="12" cy="12" r="2.3"/><path d="M12 2.4v3.1M12 18.5v3.1M2.4 12h3.1M18.5 12h3.1"/></svg>
-      </span>
-      <span class="brand-text"><strong>SiteChasseur</strong><small>Prospection locale</small></span>
-    </div>
-    <div class="top-actions">
-      <button class="btn btn-icon" id="btnBackup" type="button" aria-label="Sauvegarde des données" title="Sauvegarde">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M4 19.5h16"/></svg>
-      </button>
-      <button class="btn btn-primary" id="btnAdd" type="button">+ Ajouter<span class="hide-sm">&nbsp;un prospect</span></button>
-    </div>
+<header class="mast">
+  <div class="mast-inner">
+    <a class="logo" href="#/" aria-label="SiteChasseur, accueil">SiteChasseur<i>.</i></a>
+    <nav class="nav" aria-label="Navigation">
+      <a href="#/" data-nav="board">Prospects</a>
+      <a href="#reglages" data-nav="settings">Réglages</a>
+      <button type="button" class="backup-link" id="btnBackup">Sauvegarde</button>
+    </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <section class="overview">
-    <p class="kicker">Tableau de bord</p>
-    <h1>Prospects à Bayonne</h1>
-    <p class="sub">Les entreprises repérées sans site propre. Ouvrez une fiche pour ajuster ses informations, générer son aperçu et le message de prospection à 390 €.</p>
-    <div class="stats" aria-label="Résumé">
-      <div class="stat total"><b id="statTotal">0</b><span>Prospects</span></div>
-      <div class="stat verified"><b id="statVerified">0</b><span>Sans site confirmé</span></div>
-      <div class="stat preview"><b id="statPreview">0</b><span>Aperçus créés</span></div>
-      <div class="stat sold"><b id="statSold">0</b><span>Vendus</span></div>
+<main class="page">
+  <section id="viewBoard">
+    <div class="intro">
+      <div>
+        <p class="kicker">Prospection locale</p>
+        <h1 id="boardTitle">Prospects à Bayonne</h1>
+        <p class="lede">Les entreprises repérées sans site propre. Ouvrez une fiche pour ajuster ses informations, générer son aperçu et le message de prospection à 390 €.</p>
+      </div>
+      <div class="stats" aria-label="Résumé">
+        <div class="stat"><b id="statTotal">0</b><span>Prospects</span></div>
+        <div class="stat"><b id="statVerified">0</b><span>Sans site confirmé</span></div>
+        <div class="stat"><b id="statPreview">0</b><span>Aperçus créés</span></div>
+        <div class="stat"><b id="statSold">0</b><span>Vendus</span></div>
+      </div>
     </div>
+
+    <section class="find" id="findPanel" aria-labelledby="findTitle">
+      <div>
+        <p class="kicker">Recherche Google Places</p>
+        <h2 id="findTitle">Trouver des entreprises sans site propre</h2>
+        <p class="small">Jusqu’à 60 fiches Google examinées par recherche. Seules celles sans site propre sont gardées ; les pages Facebook, Instagram ou Planity ne comptent pas comme un site. Aucun doublon.</p>
+      </div>
+      <form id="searchForm" class="find-form" novalidate>
+        <div>
+          <label for="searchCity">Ville</label>
+          <input id="searchCity" type="text" value="Bayonne" autocomplete="off" placeholder="Ex. : Bayonne">
+        </div>
+        <div>
+          <label for="searchTrade">Métier</label>
+          <input id="searchTrade" type="text" list="tradeList" autocomplete="off" placeholder="plombier, coiffeur…">
+          <datalist id="tradeList">
+            <option value="plombier"></option><option value="électricien"></option><option value="restaurant"></option><option value="coiffeur"></option><option value="fleuriste"></option><option value="boulangerie"></option><option value="garage"></option><option value="serrurier"></option><option value="menuisier"></option><option value="peintre"></option><option value="maçon"></option><option value="couvreur"></option><option value="paysagiste"></option><option value="opticien"></option><option value="boucherie"></option><option value="pizzeria"></option><option value="brasserie"></option><option value="barbier"></option><option value="institut de beauté"></option><option value="pressing"></option>
+          </datalist>
+        </div>
+        <button class="btn btn-solid" id="btnSearch" type="submit">Rechercher</button>
+        <p class="key-notice" id="keyNotice"></p>
+        <div class="search-status" id="searchStatus" hidden></div>
+      </form>
+    </section>
+
+    <div class="list-head">
+      <h2 id="listTitle">Prospects</h2>
+      <span class="count" id="listCount"></span>
+    </div>
+    <div class="toolbar">
+      <label class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.3"/><path d="m16 16 4.2 4.2"/></svg>
+        <input id="searchInput" type="search" autocomplete="off" placeholder="Rechercher un nom, un métier, un numéro…" aria-label="Rechercher un prospect">
+      </label>
+    </div>
+    <div class="filters" id="filters" role="tablist" aria-label="Filtrer par statut"></div>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden><strong>Aucun prospect ne correspond</strong>Modifiez la recherche ou choisissez un autre filtre.</div>
   </section>
 
-  <div class="toolbar">
-    <label class="search">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.3"/><path d="m16 16 4.2 4.2"/></svg>
-      <input id="searchInput" type="search" autocomplete="off" placeholder="Rechercher un nom, un métier, un numéro…">
-    </label>
-  </div>
-  <div class="filters" id="filters" role="tablist" aria-label="Filtrer par statut"></div>
-  <div class="grid" id="grid"></div>
-  <div class="empty" id="empty" hidden><strong>Aucun prospect ne correspond</strong>Modifiez la recherche ou choisissez un autre filtre.</div>
+  <section id="viewSettings" class="settings" hidden>
+    <p class="kicker">Réglages</p>
+    <h1>Vos clés, vos données</h1>
+    <p class="lede">Les deux clés sont enregistrées uniquement dans ce navigateur, sur cet appareil. Elles ne sont jamais écrites dans le code du site ni dans le fichier de sauvegarde. Les requêtes partent directement de votre navigateur vers Google et Groq.</p>
+
+    <section class="set-block" aria-labelledby="setGoogle">
+      <h2 id="setGoogle">Google Places</h2>
+      <p>Pour chercher les entreprises et lire nom, téléphone, adresse, note, avis, horaires et site web. Il faut une clé de <strong>Places API (New)</strong> avec la facturation activée dans Google Cloud. Restreignez la clé au site <code>leandrebasso.github.io/sitechasseur/*</code> et à Places API (New) : sinon n’importe qui pourrait l’utiliser.</p>
+      <form id="googleForm" novalidate>
+        <label for="googleKey">Clé API Google Places</label>
+        <div class="key-row">
+          <input id="googleKey" type="password" autocomplete="off" spellcheck="false" placeholder="AIza…">
+          <button class="btn btn-quiet btn-sm" type="button" id="toggleGoogle">Afficher</button>
+        </div>
+        <div class="key-actions">
+          <button class="btn btn-solid btn-sm" type="submit">Enregistrer la clé</button>
+          <button class="btn btn-text btn-sm" type="button" id="eraseGoogle">Effacer</button>
+          <span class="key-state off" id="googleState"></span>
+        </div>
+      </form>
+      <p class="links"><a href="https://console.cloud.google.com/apis/library/places.googleapis.com" target="_blank" rel="noopener">Activer Places API (New) ↗</a> · <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Créer une clé ↗</a></p>
+    </section>
+
+    <section class="set-block" aria-labelledby="setGroq">
+      <h2 id="setGroq">Groq <small>openai/gpt-oss-120b</small></h2>
+      <p>Groq note les prospects après une recherche, écrit les textes de l’aperçu et personnalise le message WhatsApp. Une requête par recherche, une requête par aperçu. Sans clé ou en cas de limite, la plateforme continue avec les textes par défaut.</p>
+      <form id="groqForm" novalidate>
+        <label for="groqKey">Clé API Groq</label>
+        <div class="key-row">
+          <input id="groqKey" type="password" autocomplete="off" spellcheck="false" placeholder="gsk_…">
+          <button class="btn btn-quiet btn-sm" type="button" id="toggleGroq">Afficher</button>
+        </div>
+        <div class="key-actions">
+          <button class="btn btn-solid btn-sm" type="submit">Enregistrer la clé</button>
+          <button class="btn btn-text btn-sm" type="button" id="eraseGroq">Effacer</button>
+          <span class="key-state off" id="groqState"></span>
+        </div>
+      </form>
+      <div class="usage"><span>Requêtes Groq comptées aujourd’hui dans ce navigateur</span><span><b id="groqUsage">0</b> / 100</span></div>
+      <p class="links"><a href="https://console.groq.com/keys" target="_blank" rel="noopener">Créer une clé Groq ↗</a></p>
+    </section>
+
+    <section class="set-block" aria-labelledby="setData">
+      <h2 id="setData">Données et sauvegarde</h2>
+      <p>Vos prospects et leurs statuts sont enregistrés dans ce navigateur. Exportez un fichier JSON pour les transférer sur un autre appareil. L’import remplace les prospects présents sur cet appareil ; les clés n’y sont jamais incluses.</p>
+      <div class="modal-actions">
+        <button class="btn btn-solid btn-sm" type="button" id="settingsExport">Exporter mes données</button>
+        <button class="btn btn-soft btn-sm" type="button" id="settingsImport">Importer un fichier</button>
+      </div>
+    </section>
+  </section>
 </main>
 
 <div class="overlay" id="editorOverlay" hidden>
   <section class="editor" role="dialog" aria-modal="true" aria-labelledby="editorTitle">
     <header class="editor-head">
       <button class="icon-btn" type="button" data-action="close-editor" aria-label="Fermer">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
       </button>
       <div class="editor-headtext"><span id="editorKicker">Fiche prospect</span><h2 id="editorTitle">Prospect</h2></div>
       <a class="web-check" id="editorWebCheck" href="#" target="_blank" rel="noopener">Vérifier sur le web ↗</a>
@@ -71,12 +152,12 @@
     <h2 id="backupTitle">Sauvegarde</h2>
     <p>Vos prospects et vos aperçus sont enregistrés dans ce navigateur. Exportez un fichier pour les retrouver ou les importer sur un autre appareil.</p>
     <div class="modal-actions">
-      <button class="btn btn-primary" id="btnExport" type="button">Exporter mes données</button>
+      <button class="btn btn-solid" id="btnExport" type="button">Exporter mes données</button>
       <button class="btn btn-soft" id="btnImport" type="button">Importer un fichier</button>
     </div>
     <input type="file" id="importFile" accept=".json,application/json" hidden>
-    <p class="small-note">L’import remplace les données actuellement présentes sur cet appareil.</p>
-    <div style="text-align:right;margin-top:14px"><button class="btn btn-soft btn-sm" type="button" data-action="close-backup">Fermer</button></div>
+    <p class="small-note">L’import remplace les données actuellement présentes sur cet appareil. Les clés API ne sont pas concernées.</p>
+    <div class="modal-foot"><button class="btn btn-quiet btn-sm" type="button" data-action="close-backup">Fermer</button></div>
   </div>
 </div>
 
