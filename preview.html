@@ -4,192 +4,244 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Aperçu — SiteChasseur</title>
-<meta name="theme-color" content="#123B73">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23123B73'/%3E%3Cpath d='M32 14c7 9 12 16 12 23a12 12 0 0 1-24 0c0-7 5-14 12-23Z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#F4EFE4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2317150F'/%3E%3Cpath d='M33 10 17 36h11l-3 18 22-30H36l3-14Z' fill='%23F4EFE4'/%3E%3C/svg%3E">
 <!--SITE_DATA-->
 <style>
-:root{
-  --primary:#123B73;--primary-700:#0E2C57;--primary-900:#081B36;--primary-ink:#123B73;
-  --primary-100:#DCE6F6;--primary-50:#F0F5FB;--on-primary:#FFFFFF;--accent:#F0C36A;
-  --ink:#0B1B34;--muted:#5D6D86;--line:#E2E9F2;--bg:#F6F8FB;--card:#FFFFFF;
-}
+:root{color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);line-height:1.55;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:#F4EFE4;color:#17150F;font-family:Georgia,serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-svg{display:block}
-img{max-width:100%}
-button{font:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+h1,h2,h3,p,figure,ol,ul{margin:0;padding:0}
+ol,ul{list-style:none}
+iframe{border:0}
+.site{--paper:#F4EFE4;--ink:#17150F;--muted:rgba(23,21,15,.64);--rule:rgba(23,21,15,.18);position:relative;max-width:1400px;margin:0 auto;overflow-x:hidden;background:var(--bg);color:var(--fg);font-family:var(--font-body);min-height:100vh}
+.f-label{font-family:var(--font-label,var(--font-body));font-size:11px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;line-height:1.4}
+.hd{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 20px;padding:22px var(--pad);border-bottom:1px solid var(--rule)}
+.hd-brand{font-family:var(--font-body);font-weight:700;letter-spacing:-.01em;text-decoration:none;font-size:clamp(17px,1.6vw,21px);line-height:1.15}
+.hd-right{font-family:var(--font-label,var(--font-body));font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;align-items:baseline}
+.hd-right a{text-decoration:none;color:var(--fg);font-weight:600}
+.hero-title{font-family:var(--font-display);font-weight:var(--display-weight);text-transform:var(--display-transform);letter-spacing:var(--display-tracking);line-height:var(--display-leading);overflow-wrap:break-word}
+.eyebrow{font-family:var(--font-label,var(--font-body));font-size:12px;line-height:1.5;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--accent-ink);display:flex;align-items:flex-start;gap:12px}
+.eyebrow:before{content:"";flex:0 0 34px;height:2px;background:var(--accent);margin-top:.62em}
+.call-btn{display:inline-flex;align-items:center;gap:12px;background:var(--accent);color:var(--on-accent);text-decoration:none;padding:14px 22px 14px 18px;border:1.5px solid var(--ink);font-family:var(--font-body);line-height:1.1;transition:transform .15s ease,box-shadow .15s ease}
+.call-btn small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;opacity:.82}
+.call-btn strong{display:block;font-size:19px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+.call-btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.tlink{font-family:var(--font-body);font-size:14px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:3px;white-space:nowrap}
+.sec-head{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:start;gap:10px;margin-bottom:30px}
+.sec-num{font-family:var(--font-label,var(--font-body));font-size:12px;letter-spacing:.14em;font-weight:600;color:var(--accent-ink);padding-top:.5em}
+.sec-head h2{font-family:var(--font-display);font-weight:var(--display-weight);text-transform:var(--display-transform);letter-spacing:var(--display-tracking);line-height:1;font-size:clamp(30px,4.2vw,58px)}
+.svc-idx{font-family:var(--font-label,var(--font-body));font-size:12px;letter-spacing:.08em}
+.svc-name{font-family:var(--font-display);font-weight:var(--display-weight);letter-spacing:var(--display-tracking)}
+.proof{display:flex;align-items:flex-end;gap:clamp(16px,3vw,36px)}
+.proof-num{font-family:var(--font-display);font-weight:var(--display-weight);line-height:.8;letter-spacing:-.01em}
+.proof-cap{display:flex;flex-direction:column;gap:4px;padding-bottom:5px}
+.proof-word{font-family:var(--font-body);font-size:14px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.proof-src{font-family:var(--font-body);font-size:11px;letter-spacing:.02em;margin-top:4px;max-width:44ch}
+.acces-title{font-family:var(--font-display);font-weight:var(--display-weight);text-transform:var(--display-transform);letter-spacing:var(--display-tracking);line-height:1.03}
+.link-arrow{display:inline-block;margin-top:20px;font-size:15px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px}
+.hours-block{margin-top:34px}
+.hours{margin-top:12px;max-width:34ch}
+.hours li{font-size:14px;line-height:1.65;padding:4px 0;border-bottom:1px solid var(--rule)}
+.map-frame{position:relative;overflow:hidden;background:#E4DDCF}
+.map-frame iframe{position:absolute;inset:0;width:100%;height:100%;filter:grayscale(1) contrast(1.04)}
+.map-fallback{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:10px;padding:24px;text-decoration:none;color:var(--ink);background:var(--accent-wash)}
+.map-fallback strong{font-family:var(--font-display);font-weight:var(--display-weight);font-size:clamp(24px,3vw,40px);line-height:1.05}
+.map-fallback span:last-child{font-size:13px;line-height:1.5;opacity:.8;max-width:30ch}
+.contact-phone{display:inline-block;font-family:var(--font-display);font-weight:var(--display-weight);line-height:.9;letter-spacing:-.01em;text-decoration:none;white-space:nowrap;margin-top:12px}
+.contact-aside{font-size:14px;line-height:1.6;padding-bottom:8px}
+.ft{display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;padding:20px var(--pad);border-top:1px solid var(--rule);font-size:12px;color:var(--muted)}
+.callbar{display:none}
 
-/* topbar */
-.topbar{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.93);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid rgba(11,27,52,.08)}
-.topbar-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
-.brand{display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none}
-.brand-mark{width:36px;height:36px;flex:none;border-radius:11px;background:var(--primary);color:var(--on-primary);display:grid;place-items:center}
-.brand-mark svg{width:20px;height:20px}
-.brand-name{font-weight:800;font-size:18px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:52vw}
-.top-call{flex:none;display:inline-flex;align-items:center;gap:8px;text-decoration:none;background:var(--primary);color:var(--on-primary);font-weight:750;font-size:14px;border-radius:999px;padding:10px 16px;box-shadow:0 8px 18px rgba(8,27,54,.20)}
-.top-call svg{width:16px;height:16px}
+/* Typographies par métier */
+.m-plombier{--font-display:'Anton','Arial Narrow',Impact,sans-serif;--font-body:'Work Sans',Helvetica,Arial,sans-serif;--display-weight:400;--display-transform:uppercase;--display-tracking:-.005em;--display-leading:.94}
+.m-electricien{--font-display:'Barlow Condensed','Arial Narrow',sans-serif;--font-body:'Barlow',Helvetica,Arial,sans-serif;--font-label:'IBM Plex Mono',monospace;--display-weight:700;--display-transform:uppercase;--display-tracking:-.005em;--display-leading:.9}
+.m-restaurant{--font-display:'Fraunces',Georgia,'Times New Roman',serif;--font-body:'Karla',Helvetica,Arial,sans-serif;--display-weight:600;--display-transform:none;--display-tracking:-.02em;--display-leading:.98}
+.m-coiffeur{--font-display:'Syne',Helvetica,Arial,sans-serif;--font-body:'Manrope',Helvetica,Arial,sans-serif;--display-weight:700;--display-transform:none;--display-tracking:-.035em;--display-leading:.95}
+.m-commerce{--font-display:'Bricolage Grotesque',Helvetica,Arial,sans-serif;--font-body:'Instrument Sans',Helvetica,Arial,sans-serif;--display-weight:700;--display-transform:none;--display-tracking:-.03em;--display-leading:.98}
 
-/* hero */
-.hero{position:relative;overflow:hidden;background:radial-gradient(900px 480px at 86% 6%,rgba(255,255,255,.16),transparent 62%),linear-gradient(155deg,var(--primary) 0%,var(--primary-700) 50%,var(--primary-900) 100%);color:#fff;padding:58px 0 78px}
-.hero.has-trust{padding-bottom:96px}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 12% 88%,rgba(255,255,255,.08),transparent 36%)}
-.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:750;letter-spacing:.15em;text-transform:uppercase;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:8px 14px}
-.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
-h1{margin:20px 0 16px;font-size:clamp(40px,6.2vw,68px);line-height:1.02;letter-spacing:-.04em;font-weight:800;text-wrap:balance}
-.lead{margin:0;max-width:570px;font-size:clamp(17px,2vw,20px);line-height:1.5;color:rgba(255,255,255,.86)}
-.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:28px}
-.btn-call{display:inline-flex;align-items:center;justify-content:center;gap:11px;background:#fff;color:var(--primary-900);text-decoration:none;font-weight:800;font-size:18px;padding:15px 22px;border-radius:16px;box-shadow:0 16px 36px rgba(0,0,0,.22);transition:transform .18s ease,box-shadow .18s ease}
-.btn-call:hover{transform:translateY(-2px);box-shadow:0 20px 42px rgba(0,0,0,.26)}
-.btn-call svg{width:21px;height:21px}
-.btn-call .call-label{display:flex;flex-direction:column;align-items:flex-start;line-height:1.1}
-.btn-call .call-label small{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.62}
-.btn-call .call-label strong{font-size:19px;letter-spacing:-.01em}
-.btn-ghost-hero{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:#fff;font-weight:650;font-size:15px;border:1px solid rgba(255,255,255,.34);border-radius:16px;padding:14px 20px}
-.btn-ghost-hero:hover{background:rgba(255,255,255,.08)}
-.hero-trust{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:22px;font-size:14px;font-weight:600;color:rgba(255,255,255,.9)}
-.hero-trust .rating{display:inline-flex;align-items:center;gap:6px;font-weight:800}
-.hero-trust .rating svg{width:15px;height:15px;color:var(--accent)}
-.hero-trust .sep{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.45)}
-.hero-art{display:grid;place-items:center}
-.art-orb{position:relative;width:min(310px,72vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.28),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 0 60px rgba(255,255,255,.08),0 30px 70px rgba(0,0,0,.18);animation:float 7s ease-in-out infinite}
-.art-orb::before{content:"";position:absolute;inset:-22px;border-radius:50%;border:1px solid rgba(255,255,255,.12)}
-.art-orb::after{content:"";position:absolute;inset:-54px;border-radius:50%;border:1px dashed rgba(255,255,255,.13)}
-.art-orb svg{width:118px;height:118px;color:rgba(255,255,255,.9);stroke-width:1.2}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+/* ---------- Variante 0 : L'Affiche ---------- */
+.site.v0{--bg:#F4EFE4;--fg:#17150F;--muted:rgba(23,21,15,.64);--rule:rgba(23,21,15,.18)}
+.v0 .hero{display:grid;grid-template-columns:minmax(0,1fr) 220px;align-items:end;gap:40px;padding:clamp(48px,8vw,112px) var(--pad) clamp(36px,5vw,64px)}
+.v0 .hero-title{font-size:clamp(46px,8.4vw,124px);max-width:12.5em;margin-top:22px;color:var(--ink)}
+.v0 .hero-lead{font-size:clamp(18px,1.7vw,22px);line-height:1.45;max-width:34ch;margin-top:28px;color:rgba(23,21,15,.82)}
+.v0 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:34px}
+.v0 .hero-meta{margin-top:26px;font-size:14px;color:var(--muted)}
+.v0 .hero-meta strong{color:var(--fg);font-weight:700}
+.stamp{width:210px;border:2px solid var(--accent);outline:1px solid var(--accent);outline-offset:4px;padding:18px 16px 16px;color:var(--accent-ink);transform:rotate(-2.5deg);justify-self:end;margin-bottom:14px}
+.stamp svg{width:46px;height:46px;display:block;margin-bottom:14px}
+.stamp b{display:block;font-family:var(--font-display);font-weight:var(--display-weight);text-transform:uppercase;font-size:24px;line-height:.95;letter-spacing:-.01em;overflow-wrap:break-word}
+.stamp span{display:block;margin-top:9px;font-family:var(--font-body);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600}
+.v0 .services{padding:clamp(30px,4vw,48px) var(--pad) clamp(52px,7vw,88px);border-top:1px solid var(--rule)}
+.v0 .svc-list{display:grid;grid-template-columns:1fr 1fr;column-gap:56px;border-top:1.5px solid var(--fg)}
+.v0 .svc{display:grid;grid-template-columns:52px minmax(0,1fr);align-items:baseline;padding:19px 0;border-bottom:1px solid var(--rule)}
+.v0 .svc-idx{color:var(--accent-ink)}
+.v0 .svc-name{font-size:clamp(21px,2.3vw,32px);line-height:1.08;text-transform:var(--display-transform)}
+.v0 .proof{padding:clamp(18px,2.5vw,30px) var(--pad);background:var(--ink);color:var(--paper)}
+.v0 .proof-num{font-size:clamp(56px,8vw,112px);color:var(--accent-on-dark)}
+.v0 .proof-word{color:var(--paper)}
+.v0 .proof-rating{font-size:14px;color:rgba(244,239,228,.78)}
+.v0 .proof-src{color:rgba(244,239,228,.5)}
+.v0 .acces{display:grid;grid-template-columns:5fr 7fr;gap:clamp(26px,4vw,60px);align-items:start;padding:clamp(48px,7vw,88px) var(--pad)}
+.v0 .lbl{color:var(--accent-ink);margin-bottom:14px}
+.v0 .acces-title{font-size:clamp(30px,3.4vw,48px);max-width:15ch}
+.v0 .link-arrow{border-color:var(--accent)}
+.v0 .hours li{color:var(--muted)}
+.v0 .map-frame{aspect-ratio:4/3;border:1.5px solid var(--ink);border-top:5px solid var(--accent)}
+.v0 .contact{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:30px;align-items:end;padding:clamp(40px,6vw,76px) var(--pad);border-top:1.5px solid var(--ink)}
+.v0 .contact .lbl{color:var(--accent-ink)}
+.v0 .contact-phone{font-size:clamp(40px,7vw,96px);color:var(--ink)}
+.v0 .contact-aside{color:var(--muted)}
 
-/* trust band */
-.trust-band{position:relative;z-index:2;margin-top:-42px}
-.trust-card{background:#fff;border-radius:24px;box-shadow:0 22px 56px rgba(11,27,52,.13);border:1px solid rgba(226,233,242,.8);padding:22px 26px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.trust-main{display:flex;align-items:center;gap:16px}
-.trust-number{font-size:46px;font-weight:800;letter-spacing:-.04em;line-height:1;color:var(--primary-ink)}
-.trust-copy strong{display:block;font-size:16px;letter-spacing:-.01em}
-.trust-copy span{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
-.trust-source{font-size:12px;color:#8492A8;max-width:330px;line-height:1.4}
+/* ---------- Variante 1 : Le Bloc ---------- */
+.site.v1{--bg:#161512;--fg:#F3EDDF;--muted:rgba(243,237,223,.6);--rule:rgba(243,237,223,.18)}
+.v1 .hd-right{color:rgba(243,237,223,.6)}
+.v1 .eyebrow{color:var(--accent-on-dark)}
+.v1 .eyebrow:before{background:var(--accent-on-dark)}
+.v1 .hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(230px,.4fr);border-bottom:1px solid var(--rule)}
+.v1 .hero-main{padding:clamp(54px,8vw,120px) clamp(24px,4vw,64px) clamp(44px,6vw,80px) var(--pad)}
+.v1 .hero-title{font-size:clamp(48px,9vw,132px);max-width:11em;margin-top:24px;color:var(--paper)}
+.v1 .hero-lead{font-size:clamp(18px,1.7vw,22px);line-height:1.45;max-width:32ch;color:rgba(243,237,223,.8);margin-top:30px}
+.v1 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:36px}
+.v1 .call-btn{border-color:var(--paper)}
+.v1 .call-btn:hover{box-shadow:4px 4px 0 rgba(243,237,223,.85)}
+.v1 .tlink{border-color:var(--accent-on-dark)}
+.v1 .hero-rail{border-left:1px solid var(--rule);padding:clamp(30px,4vw,54px) clamp(22px,2.6vw,36px);display:flex;flex-direction:column;justify-content:flex-end;gap:28px}
+.v1 .rail-label{display:block;font-family:var(--font-label,var(--font-body));font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent-on-dark);font-weight:600;margin-bottom:7px}
+.v1 .rail-phone{display:block;font-family:var(--font-display);font-weight:var(--display-weight);font-size:clamp(24px,2.4vw,34px);line-height:1.05;letter-spacing:var(--display-tracking);text-decoration:none;color:var(--paper);white-space:nowrap}
+.v1 .rail-val{display:block;font-size:15px;line-height:1.5;color:rgba(243,237,223,.86)}
+.v1 .band{display:flex;align-items:center;justify-content:space-between;gap:18px;background:var(--accent);color:var(--on-accent);text-decoration:none;padding:clamp(18px,3vw,32px) var(--pad);border-bottom:1px solid var(--rule)}
+.v1 .band-label{font-family:var(--font-label,var(--font-body));font-size:12px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+.v1 .band-phone{font-family:var(--font-display);font-weight:var(--display-weight);font-size:clamp(28px,6.6vw,86px);line-height:.9;letter-spacing:var(--display-tracking);white-space:nowrap}
+.v1 .band-arrow{font-size:clamp(24px,3.6vw,48px);line-height:1}
+.v1 .services{display:grid;grid-template-columns:minmax(200px,300px) minmax(0,1fr);gap:clamp(24px,5vw,80px);padding:clamp(52px,7vw,96px) var(--pad);border-bottom:1px solid var(--rule)}
+.v1 .services .sec-head{display:block;margin:0}
+.v1 .services .sec-num{display:block;margin-bottom:14px;padding-top:0;color:var(--accent-on-dark)}
+.v1 .services h2{color:var(--paper)}
+.v1 .svc-list{border-top:1px solid var(--rule)}
+.v1 .svc{display:grid;grid-template-columns:54px minmax(0,1fr);align-items:baseline;padding:18px 0;border-bottom:1px solid var(--rule)}
+.v1 .svc-idx{color:var(--accent-on-dark)}
+.v1 .svc-name{font-size:clamp(24px,3vw,42px);line-height:1.02;text-transform:var(--display-transform);color:var(--paper)}
+.v1 .proof{padding:clamp(26px,4vw,48px) var(--pad);border-bottom:1px solid var(--rule)}
+.v1 .proof-num{font-size:clamp(56px,8vw,112px);color:var(--paper)}
+.v1 .proof-word{color:var(--accent-on-dark)}
+.v1 .proof-rating{font-size:14px;color:rgba(243,237,223,.8)}
+.v1 .proof-src{color:rgba(243,237,223,.45)}
+.v1 .acces{display:grid;grid-template-columns:7fr 5fr;gap:clamp(26px,4vw,64px);align-items:start;padding:clamp(52px,7vw,96px) var(--pad);border-bottom:1px solid var(--rule)}
+.v1 .map-frame{aspect-ratio:16/10;background:#2A2824;border:1px solid var(--rule)}
+.v1 .map-frame iframe{filter:grayscale(1) contrast(1.05) brightness(.9)}
+.v1 .lbl{color:var(--accent-on-dark);margin-bottom:14px}
+.v1 .acces-title{font-size:clamp(28px,3.2vw,46px);max-width:16ch;color:var(--paper)}
+.v1 .link-arrow{border-color:var(--accent-on-dark);color:var(--paper)}
+.v1 .hours li{color:rgba(243,237,223,.75)}
+.v1 .map-fallback{color:var(--paper);background:#22201C}
+.v1 .contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end;padding:clamp(45px,6vw,86px) var(--pad)}
+.v1 .contact .lbl{color:var(--accent-on-dark)}
+.v1 .contact-phone{font-size:clamp(38px,6.8vw,92px);color:var(--paper);text-decoration:underline;text-decoration-color:var(--accent-on-dark);text-decoration-thickness:3px;text-underline-offset:10px}
+.v1 .contact-aside{color:rgba(243,237,223,.7);text-align:right}
 
-/* generic sections */
-.section{padding:72px 0}
-.section-head{max-width:690px;margin-bottom:34px}
-.kicker{margin:0;color:var(--primary-ink);font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
-h2{margin:10px 0 0;font-size:clamp(30px,4.2vw,44px);line-height:1.08;letter-spacing:-.035em;font-weight:800;text-wrap:balance}
-.section-lead{margin:14px 0 0;color:var(--muted);font-size:16.5px;max-width:620px}
+/* ---------- Variante 2 : L'Atelier ---------- */
+.site.v2{--bg:var(--accent-wash);--fg:#17150F;--muted:rgba(23,21,15,.64);--rule:rgba(23,21,15,.22)}
+.v2 .hd{border-bottom:1.5px solid var(--ink)}
+.v2 .hero{display:grid;grid-template-columns:minmax(270px,.82fr) minmax(0,1.18fr);border-bottom:1.5px solid var(--ink)}
+.v2 .hero-side{background:var(--accent);color:var(--on-accent);padding:clamp(28px,4vw,52px) var(--pad) clamp(30px,4vw,48px);display:flex;flex-direction:column;justify-content:space-between;gap:56px;min-height:clamp(420px,46vw,620px)}
+.v2 .hero-side .eyebrow{color:inherit}
+.v2 .hero-side .eyebrow:before{background:currentColor}
+.v2 .side-mark svg{width:clamp(64px,7vw,104px);height:auto;display:block;margin-top:34px}
+.v2 .side-name{font-family:var(--font-display);font-weight:var(--display-weight);text-transform:var(--display-transform);letter-spacing:var(--display-tracking);line-height:.98;font-size:clamp(34px,4.4vw,64px);overflow-wrap:break-word}
+.v2 .side-trade{margin-top:14px;font-family:var(--font-label,var(--font-body));font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.86}
+.v2 .hero-main{padding:clamp(38px,6vw,88px) var(--pad)}
+.v2 .hero-title{font-size:clamp(42px,6.4vw,96px);max-width:12em;color:var(--ink)}
+.v2 .hero-lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:38ch;margin-top:26px;color:rgba(23,21,15,.82)}
+.v2 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:32px}
+.v2 .call-btn{box-shadow:5px 5px 0 var(--ink)}
+.v2 .hero-meta{margin-top:26px;font-size:14px;color:var(--muted)}
+.v2 .hero-meta strong{color:var(--fg);font-weight:700}
+.v2 .services{padding:clamp(44px,6vw,84px) var(--pad)}
+.v2 .svc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1.5px solid var(--ink);border-left:1.5px solid var(--ink)}
+.v2 .svc{display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-height:150px;padding:22px 22px 20px;border-right:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.v2 .svc-idx{font-family:var(--font-display);font-weight:var(--display-weight);font-size:34px;line-height:1;color:var(--accent-ink);letter-spacing:-.01em}
+.v2 .svc-name{font-size:clamp(21px,2.2vw,30px);line-height:1.08;text-transform:var(--display-transform)}
+.v2 .proof{padding:clamp(22px,3vw,36px) var(--pad);background:var(--paper);border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.v2 .proof-num{font-size:clamp(64px,9vw,128px);color:var(--accent-ink)}
+.v2 .proof-word{color:var(--ink)}
+.v2 .proof-rating{font-size:14px;color:var(--muted)}
+.v2 .proof-src{color:var(--muted)}
+.v2 .acces{display:grid;grid-template-columns:6fr 6fr;gap:clamp(26px,4vw,60px);align-items:start;padding:clamp(52px,7vw,92px) var(--pad);background:var(--paper);border-bottom:1.5px solid var(--ink)}
+.v2 .lbl{color:var(--accent-ink);margin-bottom:14px}
+.v2 .acces-title{font-size:clamp(28px,3.2vw,46px);max-width:16ch}
+.v2 .link-arrow{border-color:var(--accent)}
+.v2 .hours li{color:var(--muted)}
+.v2 .map-frame{aspect-ratio:4/3;border:1.5px solid var(--ink);border-left:5px solid var(--accent)}
+.v2 .contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end;padding:clamp(46px,6vw,84px) var(--pad)}
+.v2 .contact .lbl{color:var(--accent-ink)}
+.v2 .contact-phone{font-size:clamp(38px,6.8vw,92px);color:var(--accent-ink)}
+.v2 .contact-aside{color:var(--muted);text-align:right}
 
-/* services */
-.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px}
-.service-card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:22px 20px 20px;box-shadow:0 6px 18px rgba(11,27,52,.05);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;position:relative;overflow:hidden}
-.service-card:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(11,27,52,.09);border-color:var(--primary-100)}
-.service-num{display:inline-flex;align-items:center;justify-content:center;height:27px;padding:0 10px;border-radius:999px;background:var(--primary-50);color:var(--primary-ink);font-weight:800;font-size:11.5px;letter-spacing:.06em}
-.service-card h3{margin:30px 0 0;font-size:19px;line-height:1.25;letter-spacing:-.02em;font-weight:750}
-.service-rule{position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--primary);opacity:.85}
-
-/* zone */
-.zone{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.zone-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:46px;align-items:center}
-.zone-visual{display:grid;place-items:center;min-height:260px;position:relative}
-.zone-rings{position:relative;width:240px;height:240px;display:grid;place-items:center}
-.zone-rings span{position:absolute;border-radius:50%;border:1px solid var(--primary-100)}
-.zone-rings span:nth-child(1){inset:0;background:var(--primary-50)}
-.zone-rings span:nth-child(2){inset:34px;background:#fff;border-color:var(--primary-100)}
-.zone-rings span:nth-child(3){inset:72px;background:var(--primary);border-color:var(--primary);box-shadow:0 16px 34px rgba(8,27,54,.22)}
-.zone-rings svg{position:relative;z-index:1;width:46px;height:46px;color:var(--on-primary)}
-.zone-city{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:750;box-shadow:0 8px 20px rgba(11,27,52,.10);white-space:nowrap}
-
-/* contact */
-.contact{background:radial-gradient(700px 380px at 95% 10%,rgba(255,255,255,.12),transparent 62%),linear-gradient(155deg,var(--primary) 0%,var(--primary-700) 55%,var(--primary-900) 100%);color:#fff;padding:74px 0}
-.contact-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:42px;align-items:center}
-.contact .kicker{color:rgba(255,255,255,.7)}
-.contact h2{color:#fff}
-.contact-lead{margin:14px 0 0;color:rgba(255,255,255,.82);font-size:17px;max-width:520px}
-.phone-big{display:inline-flex;align-items:center;gap:12px;margin-top:26px;color:#fff;text-decoration:none;font-size:clamp(30px,4.4vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
-.phone-big svg{width:32px;height:32px;flex:none;opacity:.82}
-.contact-card{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);border-radius:24px;padding:24px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
-.contact-actions{display:grid;gap:10px}
-.btn-contact{display:flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-weight:800;font-size:16px;border-radius:15px;padding:15px 18px;transition:transform .15s ease}
-.btn-contact:hover{transform:translateY(-1px)}
-.btn-contact svg{width:19px;height:19px}
-.btn-white{background:#fff;color:var(--primary-900)}
-.btn-wa{background:#25D366;color:#06331B}
-.contact-details{margin-top:18px;padding-top:16px;border-top:1px solid rgba(255,255,255,.16);display:grid;gap:11px}
-.contact-line{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:rgba(255,255,255,.88)}
-.contact-line svg{width:18px;height:18px;flex:none;margin-top:2px;opacity:.8}
-.contact-line a{color:#fff;text-decoration:none;font-weight:650}
-.contact-line strong{color:#fff;font-weight:750}
-
-/* footer */
-.footer{padding:24px 0 34px;font-size:12.5px;color:#7B889C}
-.footer-inner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
-.footer strong{color:var(--ink)}
-
-/* template variations */
-body.tpl-restaurant .hero,body.tpl-coiffeur .hero{text-align:center}
-body.tpl-restaurant .hero-inner,body.tpl-coiffeur .hero-inner{grid-template-columns:1fr;justify-items:center;gap:0}
-body.tpl-restaurant .hero-art,body.tpl-coiffeur .hero-art{display:none}
-body.tpl-restaurant .lead,body.tpl-coiffeur .lead{margin-left:auto;margin-right:auto}
-body.tpl-restaurant .hero-actions,body.tpl-coiffeur .hero-actions,body.tpl-restaurant .hero-trust,body.tpl-coiffeur .hero-trust{justify-content:center}
-body.tpl-restaurant h1,body.tpl-coiffeur h1,body.tpl-restaurant h2,body.tpl-coiffeur h2{font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;font-weight:600;letter-spacing:-.025em}
-body.tpl-restaurant h1,body.tpl-coiffeur h1{font-size:clamp(44px,6.8vw,76px);line-height:1.02}
-body.tpl-restaurant .service-card h3,body.tpl-coiffeur .service-card h3{font-family:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Georgia,serif;font-weight:600;font-size:21px}
-body.tpl-restaurant .zone,body.tpl-coiffeur .zone{background:var(--primary-50)}
-body.tpl-restaurant .zone-rings span:nth-child(3),body.tpl-coiffeur .zone-rings span:nth-child(3){border-radius:32px}
-body.tpl-commerce .hero{background:radial-gradient(800px 500px at 90% 0%,rgba(255,255,255,.16),transparent 60%),linear-gradient(160deg,var(--primary) 0%,var(--primary-900) 100%)}
-
+/* ---------- Mobile ---------- */
 @media (max-width:860px){
-  .hero{padding:42px 0 78px}
-  .hero.has-trust{padding-bottom:86px}
-  .hero-inner{grid-template-columns:1fr;gap:0}
-  .hero-art{display:none}
-  .zone-grid,.contact-grid{grid-template-columns:1fr;gap:28px}
-  .zone-visual{order:2;min-height:220px}
-  .trust-card{padding:19px 20px}
-  .trust-number{font-size:39px}
-  .trust-source{max-width:none}
-  .section{padding:56px 0}
+  .site{padding-bottom:64px}
+  .v0 .hero{grid-template-columns:1fr;gap:0}
+  .stamp{display:none}
+  .v0 .svc-list{grid-template-columns:1fr;column-gap:0}
+  .v0 .acces{grid-template-columns:1fr}
+  .v0 .contact{grid-template-columns:1fr;align-items:start;gap:20px}
+  .v1 .hero{grid-template-columns:1fr}
+  .v1 .hero-main{padding-right:var(--pad)}
+  .v1 .hero-rail{border-left:0;border-top:1px solid var(--rule);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding:26px var(--pad)}
+  .v1 .band-label{display:none}
+  .v1 .services{grid-template-columns:1fr;gap:30px}
+  .v1 .acces{grid-template-columns:1fr}
+  .v1 .contact{grid-template-columns:1fr;gap:18px}
+  .v1 .contact-aside{text-align:left}
+  .v2 .hero{grid-template-columns:1fr}
+  .v2 .hero-side{min-height:0;gap:30px}
+  .v2 .side-mark svg{width:56px;margin-top:22px}
+  .v2 .side-name{font-size:clamp(32px,8vw,44px)}
+  .v2 .svc-list{grid-template-columns:1fr}
+  .v2 .acces{grid-template-columns:1fr}
+  .v2 .contact{grid-template-columns:1fr;align-items:start;gap:18px}
+  .v2 .contact-aside{text-align:left}
+  .contact-phone{font-size:clamp(34px,9.4vw,60px)}
+  .v1 .contact-phone{font-size:clamp(32px,8.6vw,52px)}
+  .callbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;height:64px;background:var(--accent);color:var(--on-accent);align-items:center;justify-content:space-between;gap:16px;padding:0 20px;text-decoration:none;border-top:1.5px solid var(--ink)}
+  .callbar span{font-family:var(--font-label,var(--font-body));font-size:11px;letter-spacing:.15em;text-transform:uppercase;font-weight:600}
+  .callbar strong{font-family:var(--font-body);font-size:20px;letter-spacing:.01em;white-space:nowrap}
 }
-@media (max-width:520px){
-  .wrap{padding:0 18px}
-  .topbar-inner{height:60px}
-  .brand-name{max-width:42vw;font-size:16.5px}
-  .top-call{padding:9px 13px;font-size:13px}
-  .hero{padding-top:34px}
-  h1{font-size:clamp(38px,11vw,52px)}
-  .hero-actions{flex-direction:column;align-items:stretch}
-  .btn-call{width:100%;justify-content:center}
-  .btn-ghost-hero{justify-content:center;text-align:center}
-  .services-grid{grid-template-columns:1fr}
-  .contact{padding:56px 0}
-  .phone-big{font-size:30px;word-break:break-word}
-  .contact-card{padding:18px}
+@media (max-width:420px){
+  .v0 .hero-title{font-size:clamp(40px,12.5vw,56px)}
+  .v1 .hero-title{font-size:clamp(40px,12vw,56px)}
+  .v2 .hero-title{font-size:clamp(34px,10.5vw,48px)}
+  .v1 .band-phone{font-size:26px}
+  .callbar strong{font-size:18px}
 }
-@media (prefers-reduced-motion:reduce){
-  *{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
-}
-.error-screen{min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center;background:var(--bg)}
-.error-screen .box{max-width:440px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:32px 26px;box-shadow:0 20px 50px rgba(11,27,52,.10)}
-.error-screen h1{font-size:28px;margin:0 0 8px;letter-spacing:-.03em}
-.error-screen p{margin:0;color:var(--muted)}
 </style>
 </head>
 <body>
-<div id="app"></div>
+<div id="app"><div style="padding:40px;font-family:Georgia,serif">Chargement de l’aperçu…</div></div>
 <script>
 (function () {
   'use strict';
+  var MODEL_LABELS = { plombier: 'Plombier', electricien: 'Électricien', restaurant: 'Restaurant', coiffeur: 'Coiffeur', commerce: 'Commerce' };
+  var HEADINGS = { plombier: 'Interventions', electricien: 'Interventions', restaurant: 'Au restaurant', coiffeur: 'Prestations', commerce: 'En magasin' };
+  var FONTS = {
+    plombier: 'Anton&family=Work+Sans:wght@400..700',
+    electricien: 'Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500',
+    restaurant: 'Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Karla:wght@400;500;700',
+    coiffeur: 'Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700',
+    commerce: 'Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700'
+  };
+
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
-  function svg(inner, sw) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.8) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>'; }
+  function svg(inner, sw) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 1.7) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + inner + '</svg>'; }
   var ICON = {
-    plombier: svg('<path d="M12 3.2c3.2 3.9 5.4 6.8 5.4 9.7A5.4 5.4 0 0 1 12 18.4a5.4 5.4 0 0 1-5.4-5.5c0-2.9 2.2-5.8 5.4-9.7Z"/><path d="M9.6 13.3c.3 1.4 1.2 2.3 2.6 2.6"/>', 1.6),
-    electricien: svg('<path d="M13 2.8 5.8 13h5.1l-1 8.2L18.2 11h-5l.8-8.2Z"/>', 1.6),
-    restaurant: svg('<path d="M7 3v8.2M4.8 3v5.3c0 1.2.8 2.1 2.2 2.1s2.2-.9 2.2-2.1V3M7 11.4V21"/><path d="M16.5 21v-8.3c-1.5-.5-2.4-2-2.4-4 0-2.4 1.1-4.6 2.4-5.4 1.3.8 2.4 3 2.4 5.4 0 2-.9 3.5-2.4 4V21Z"/>', 1.6),
-    coiffeur: svg('<circle cx="6.5" cy="7" r="2.5"/><circle cx="6.5" cy="17" r="2.5"/><path d="M8.6 8.7 19 17M8.6 15.3 19 7"/>', 1.6),
-    commerce: svg('<path d="M5.5 8.5h13l1 11.5h-15l1-11.5Z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/>', 1.6),
-    phone: svg('<path d="M6.6 3.8h2.6l1.3 4-2 1.4a13.4 13.4 0 0 0 6.3 6.3l1.4-2 4 1.3v2.6c0 1-.8 1.8-1.8 1.8A15.8 15.8 0 0 1 4.8 5.6c0-1 .8-1.8 1.8-1.8Z"/>', 1.8),
-    pin: svg('<path d="M12 21s6.5-5.6 6.5-11.2a6.5 6.5 0 1 0-13 0C5.5 15.4 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.2"/>', 1.8),
-    clock: svg('<circle cx="12" cy="12" r="8.7"/><path d="M12 7.2V12l3.3 2"/>', 1.8),
-    star: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 3.4 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9L6.6 20.2l1-6.1-4.4-4.3 6.1-.9L12 3.4Z"/></svg>',
-    wa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.4a9.5 9.5 0 0 0-8.2 14.3L2.4 21.6l5-1.3A9.5 9.5 0 1 0 12 2.4Zm5.5 13.4c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.8-.6-3.1-1.4-5.2-4.6-5.3-4.8-.2-.2-1.3-1.7-1.3-3.3 0-1.5.8-2.3 1.1-2.6.3-.3.7-.4.9-.4h.7c.2 0 .5-.1.8.6.3.7 1 2.5 1.1 2.7.1.2.1.4 0 .6-.1.2-.2.4-.3.5l-.5.6c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1.2-.2.8-.9 1-1.2.2-.3.4-.2.7-.1.3.1 2 1 2.4 1.1.3.2.6.3.7.4.1.2.1.7-.1 1.3Z"/></svg>'
+    plombier: svg('<path d="M12 3.2c3.2 3.9 5.4 6.8 5.4 9.7A5.4 5.4 0 0 1 12 18.4a5.4 5.4 0 0 1-5.4-5.5c0-2.9 2.2-5.8 5.4-9.7Z"/><path d="M9.6 13.3c.3 1.4 1.2 2.3 2.6 2.6"/>', 1.5),
+    electricien: svg('<path d="M13 2.8 5.8 13h5.1l-1 8.2L18.2 11h-5l.8-8.2Z"/>', 1.5),
+    restaurant: svg('<path d="M7 3v8.2M4.8 3v5.3c0 1.2.8 2.1 2.2 2.1s2.2-.9 2.2-2.1V3M7 11.4V21"/><path d="M16.5 21v-8.3c-1.5-.5-2.4-2-2.4-4 0-2.4 1.1-4.6 2.4-5.4 1.3.8 2.4 3 2.4 5.4 0 2-.9 3.5-2.4 4V21Z"/>', 1.5),
+    coiffeur: svg('<circle cx="6.5" cy="7" r="2.5"/><circle cx="6.5" cy="17" r="2.5"/><path d="M8.6 8.7 19 17M8.6 15.3 19 7"/>', 1.5),
+    commerce: svg('<path d="M5.5 8.5h13l1 11.5h-15l1-11.5Z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/>', 1.5)
   };
 
   function decodePayload() {
@@ -206,120 +258,184 @@ body.tpl-commerce .hero{background:radial-gradient(800px 500px at 90% 0%,rgba(25
     } catch (e) { return null; }
   }
 
-  function hexToRgb(h) { var s = String(h || '#123B73').replace('#', ''); if (s.length === 3) s = s[0] + s[0] + s[1] + s[1] + s[2] + s[2]; var n = parseInt(s, 16); if (!isFinite(n)) return [18, 59, 115]; return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+  function hexToRgb(h) {
+    var s = String(h || '').replace('#', '');
+    if (s.length === 3) s = s[0] + s[0] + s[1] + s[1] + s[2] + s[2];
+    if (!/^[0-9a-fA-F]{6}$/.test(s)) return [162, 71, 42];
+    var n = parseInt(s, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
   function rgbHex(r) { return '#' + r.map(function (v) { var x = Math.max(0, Math.min(255, Math.round(v))); return ('0' + x.toString(16)).slice(-2); }).join(''); }
   function mix(h1, h2, t) { var a = hexToRgb(h1), b = hexToRgb(h2); return rgbHex([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]); }
-  function lum(h) { var c = hexToRgb(h); return (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255; }
+  function lin(v) { v /= 255; return v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }
+  function lum(h) { var c = hexToRgb(h); return 0.2126 * lin(c[0]) + 0.7152 * lin(c[1]) + 0.0722 * lin(c[2]); }
 
   function digits(p) { return String(p || '').replace(/\D/g, ''); }
   function telHref(phone) { var d = digits(phone); if (d.length === 10 && d.charAt(0) === '0') return 'tel:+33' + d.slice(1); if (d.length === 11 && d.indexOf('33') === 0) return 'tel:+' + d; return 'tel:' + d; }
-  function isMobileFr(phone) { var d = digits(phone); return d.length === 10 && d.charAt(0) === '0' && (d.charAt(1) === '6' || d.charAt(1) === '7'); }
-  function waLink(phone) { var d = digits(phone); return 'https://wa.me/33' + d.slice(1); }
   function fmtInt(n) { var x = Number(n); return isFinite(x) && x > 0 ? x.toLocaleString('fr-FR') : ''; }
   function fmtRating(r) { var x = Number(r); return isFinite(x) && x > 0 ? x.toFixed(1).replace('.', ',') : ''; }
+  function streetOf(a) { var s = String(a || '').trim(); if (!s) return ''; var i = s.indexOf(','); return (i > -1 ? s.slice(0, i) : s).trim(); }
 
-  var COPY = {
-    plombier: { eyebrow: function (c) { return 'Plombier à ' + c; }, title: function (c) { return 'Votre plombier à ' + c; }, lead: 'Dépannage, recherche de fuite, débouchage, chauffe-eau et rénovation de salle de bain.', servicesKicker: 'Nos interventions', servicesTitle: 'Ce que nous faisons', zoneTitle: function (c) { return c + ' et alentours'; }, zoneText: function (c) { return 'Interventions à ' + c + ' et dans les environs.'; }, contactTitle: 'Un problème de plomberie ?', contactLead: 'Appelez directement pour en parler.' },
-    electricien: { eyebrow: function (c) { return 'Électricien à ' + c; }, title: function (c) { return 'Votre électricien à ' + c; }, lead: 'Dépannage électrique, mise aux normes, tableau électrique, prises et éclairage.', servicesKicker: 'Nos interventions', servicesTitle: 'Ce que nous faisons', zoneTitle: function (c) { return c + ' et alentours'; }, zoneText: function (c) { return 'Interventions à ' + c + ' et dans les environs.'; }, contactTitle: 'Un projet électrique ?', contactLead: 'Appelez directement pour en parler.' },
-    restaurant: { eyebrow: function (c) { return 'Restaurant à ' + c; }, title: function (c) { return 'À table à ' + c; }, lead: 'Une adresse à découvrir autour d’une bonne table.', servicesKicker: 'Au restaurant', servicesTitle: 'Ce que vous trouverez', zoneTitle: function (c) { return 'À ' + c; }, zoneText: function (c) { return 'Au cœur de ' + c + '.'; }, contactTitle: 'Une question, une envie ?', contactLead: 'Appelez le restaurant directement.' },
-    coiffeur: { eyebrow: function (c) { return 'Coiffeur à ' + c; }, title: function (c) { return 'Votre salon à ' + c; }, lead: 'Coupe, coloration, brushing : prenez soin de vous.', servicesKicker: 'Prestations', servicesTitle: 'Nos prestations', zoneTitle: function (c) { return 'À ' + c; }, zoneText: function (c) { return 'Le salon vous accueille à ' + c + '.'; }, contactTitle: 'Prendre contact', contactLead: 'Appelez le salon pour échanger.' },
-    commerce: { eyebrow: function (c) { return 'Commerce à ' + c; }, title: function (c) { return 'Votre commerce à ' + c; }, lead: 'Un commerce de proximité à découvrir.', servicesKicker: 'En magasin', servicesTitle: 'Ce que vous trouverez', zoneTitle: function (c) { return 'À ' + c; }, zoneText: function (c) { return 'Au cœur de ' + c + '.'; }, contactTitle: 'Une question ?', contactLead: 'Appelez le commerce directement.' }
-  };
+  function hashName(s) {
+    var n = 5381; s = String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    for (var i = 0; i < s.length; i++) n = (n * 31 + s.charCodeAt(i)) >>> 0;
+    return n;
+  }
+
+  function joinFr(list) {
+    var a = list.filter(Boolean);
+    if (!a.length) return '';
+    if (a.length === 1) return a[0];
+    return a.slice(0, -1).join(', ') + ' et ' + a[a.length - 1];
+  }
 
   function render(d) {
-    var model = COPY[d.m] ? d.m : 'plombier';
-    var cp = COPY[model];
-    var col = /^#[0-9a-fA-F]{6}$/.test(d.col || '') ? d.col : '#123B73';
-    var root = document.documentElement.style;
-    root.setProperty('--primary', col);
-    root.setProperty('--primary-700', mix(col, '#07111F', 0.32));
-    root.setProperty('--primary-900', mix(col, '#07111F', 0.56));
-    root.setProperty('--primary-ink', lum(col) > 0.55 ? mix(col, '#07111F', 0.5) : col);
-    root.setProperty('--on-primary', lum(col) > 0.58 ? '#07111F' : '#FFFFFF');
-    root.setProperty('--primary-100', mix(col, '#FFFFFF', 0.82));
-    root.setProperty('--primary-50', mix(col, '#FFFFFF', 0.94));
-    document.body.className = 'tpl-' + model;
-    document.title = (d.n || 'Aperçu') + ' — ' + cp.eyebrow(d.c || '').replace(/^./, function (m) { return m.toUpperCase(); });
+    var model = MODEL_LABELS[d.m] ? d.m : 'plombier';
+    var variant = (d.v === 0 || d.v === 1 || d.v === 2) ? Number(d.v) : hashName(d.n) % 3;
+    var col = /^#[0-9a-fA-F]{6}$/.test(d.col || '') ? d.col : '#A2472A';
+    var L = lum(col);
+    var accentInk = L > 0.35 ? mix(col, '#17150F', 0.62) : (L > 0.15 ? mix(col, '#17150F', 0.36) : col);
+    var accentOnDark = L < 0.28 ? mix(col, '#FFF4DE', 0.55) : col;
+    var onAccent = L > 0.18 ? '#17150F' : '#FFF7E6';
+    var wash = mix(col, '#F4EFE4', 0.88);
+    var wash2 = mix(col, '#F4EFE4', 0.76);
 
-    var name = esc(d.n || 'Votre entreprise');
-    var city = esc(d.c || 'Bayonne');
+    var fl = document.getElementById('gfonts');
+    if (!fl) { fl = document.createElement('link'); fl.id = 'gfonts'; fl.rel = 'stylesheet'; document.head.appendChild(fl); }
+    fl.href = 'https://fonts.googleapis.com/css2?family=' + FONTS[model] + '&display=swap';
+
+    var name = String(d.n || 'Votre entreprise').trim();
+    var trade = String(d.k || MODEL_LABELS[model]).trim();
+    var city = String(d.c || '').trim();
     var phone = String(d.p || '').trim();
     var address = String(d.a || '').trim();
     var hours = String(d.h || '').trim();
     var rev = Number(d.r) > 0 ? Number(d.r) : 0;
     var rating = fmtRating(d.g);
-    var services = Array.isArray(d.s) ? d.s.filter(function (x) { return String(x).trim(); }) : [];
-    var hasTrust = rev > 0 || !!rating;
-    var wa = isMobileFr(phone);
-    var colorStyle = '';
+    var services = (Array.isArray(d.s) ? d.s : []).map(function (x) { return String(x).trim(); }).filter(Boolean).slice(0, 6);
+    var title = String(d.t || '').trim() || (trade + (city ? ' à ' + city : ''));
+    var lead = String(d.d || '').trim();
+    if (!lead && services.length) lead = joinFr(services) + (city ? ' à ' + city : '') + '.';
+    var street = streetOf(address);
+    var eyebrow = variant === 2 ? (street ? street + ', ' + city : city) : (trade + ' · ' + (street ? street + ', ' + city : city));
+    var heading = HEADINGS[model];
+    var hasProof = rev > 0 || !!rating;
 
-    var serviceCards = services.map(function (s, i) {
-      return '<article class="service-card"><span class="service-rule"></span><span class="service-num">' + ('0' + (i + 1)).slice(-2) + '</span><h3>' + esc(s) + '</h3></article>';
-    }).join('');
+    var siteStyle = '--accent:' + col + ';--accent-ink:' + accentInk + ';--accent-on-dark:' + accentOnDark + ';--accent-wash:' + wash + ';--accent-wash-2:' + wash2 + ';--on-accent:' + onAccent + ';';
+    document.body.style.background = variant === 0 ? '#F4EFE4' : (variant === 1 ? '#161512' : wash);
+    var metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', variant === 0 ? '#F4EFE4' : (variant === 1 ? '#161512' : wash));
+    document.title = name + (city ? ' — ' + city : '');
 
-    var trustInline = '';
-    var trustBand = '';
-    if (hasTrust) {
-      trustInline = '<div class="hero-trust">' +
-        (rating ? '<span class="rating">' + ICON.star + rating + '/5</span>' : '') +
-        (rating && rev ? '<span class="sep"></span>' : '') +
-        (rev ? '<span>' + fmtInt(rev) + ' avis Google</span>' : '') +
-      '</div>';
-      trustBand = '<div class="trust-band"><div class="wrap"><div class="trust-card">' +
-        '<div class="trust-main"><div class="trust-number">' + (rev ? fmtInt(rev) : rating) + '</div><div class="trust-copy"><strong>' + (rev ? 'avis Google' : 'note Google') + '</strong><span>' + (rating ? 'Note ' + rating + '/5 sur Google' : 'Avis clients sur Google') + '</span></div></div>' +
-        '<div class="trust-source">Note et nombre d’avis issus de la fiche Google de l’établissement.</div>' +
-      '</div></div></div>';
+    function metaLine() {
+      if (!rev && !rating) return '';
+      if (rating && rev) return '<p class="hero-meta"><strong>' + rating + '/5</strong> · ' + fmtInt(rev) + ' avis Google</p>';
+      if (rating) return '<p class="hero-meta"><strong>' + rating + '/5</strong> sur Google</p>';
+      return '<p class="hero-meta"><strong>' + fmtInt(rev) + '</strong> avis Google</p>';
+    }
+    function callBtn() {
+      if (!phone) return '';
+      return '<a class="call-btn" href="' + telHref(phone) + '"><small>Appeler</small><strong>' + esc(phone) + '</strong></a>';
+    }
+    function proofHTML() {
+      if (!hasProof) return '';
+      var big = rev ? fmtInt(rev) : rating;
+      var word = rev ? 'avis Google' : 'note Google';
+      var rline = (rating && rev) ? '<span class="proof-rating">Note ' + rating + ' sur 5</span>' : '';
+      return '<div class="proof"><div class="proof-num">' + big + '</div><div class="proof-cap"><span class="proof-word">' + word + '</span>' + rline + '<span class="proof-src">Note et nombre d’avis issus de la fiche Google de l’établissement.</span></div></div>';
+    }
+    function hoursBlock() {
+      if (!hours) return '';
+      var lines = hours.split(/\n+/).map(function (x) { return x.trim(); }).filter(Boolean);
+      return '<div class="hours-block"><p class="lbl f-label">Horaires</p><ul class="hours">' + lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul></div>';
+    }
+    function mapHTML() {
+      var lat = Number(d.lat), lng = Number(d.lng);
+      if (isFinite(lat) && isFinite(lng) && lat !== 0 && lng !== 0) {
+        var dl = 0.0042, dt = 0.0024;
+        var bbox = [(lng - dl).toFixed(5), (lat - dt).toFixed(5), (lng + dl).toFixed(5), (lat + dt).toFixed(5)].join('%2C');
+        var src = 'https://www.openstreetmap.org/export/embed.html?bbox=' + bbox + '&layer=mapnik&marker=' + lat + '%2C' + lng;
+        return '<iframe src="' + src + '" title="Carte — ' + esc(name) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>';
+      }
+      var q = encodeURIComponent([address, city].filter(Boolean).join(', '));
+      return '<a class="map-fallback" href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener"><span class="f-label">Carte de l’adresse</span><strong>Ouvrir dans Google Maps ↗</strong><span>' + esc(address || city) + '</span></a>';
+    }
+    function directionsHref() {
+      var lat = Number(d.lat), lng = Number(d.lng);
+      if (isFinite(lat) && isFinite(lng) && lat !== 0) return 'https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lng;
+      return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent([address, city].filter(Boolean).join(', '));
+    }
+    function svcList() {
+      if (!services.length) return '';
+      return '<ol class="svc-list">' + services.map(function (s, i) { return '<li class="svc"><span class="svc-idx">' + ('0' + (i + 1)).slice(-2) + '</span><span class="svc-name">' + esc(s) + '</span></li>'; }).join('') + '</ol>';
+    }
+    function headerHTML() {
+      var right = [];
+      if (city) right.push('<span>' + esc(city) + '</span>');
+      if (phone) right.push('<a href="' + telHref(phone) + '">' + esc(phone) + '</a>');
+      return '<header class="hd"><a class="hd-brand" href="#top">' + esc(name) + '</a><div class="hd-right">' + right.join('<span aria-hidden="true">/</span>') + '</div></header>';
+    }
+    function footerHTML() {
+      return '<footer class="ft"><span>© ' + new Date().getFullYear() + ' ' + esc(name) + (city ? ' — ' + esc(city) : '') + '</span><span>Aperçu préparé par SiteChasseur</span></footer>';
+    }
+    function callbarHTML() {
+      if (!phone) return '';
+      return '<a class="callbar" href="' + telHref(phone) + '"><span>Appeler</span><strong>' + esc(phone) + '</strong></a>';
+    }
+    function secHead() {
+      return '<div class="sec-head"><span class="sec-num">01</span><h2>' + esc(heading) + '</h2></div>';
+    }
+    function accesCopy() {
+      return '<div class="acces-copy"><p class="lbl f-label">Adresse</p><h2 class="acces-title">' + esc(address || city) + '</h2>' +
+        (address ? '<a class="link-arrow" href="' + directionsHref() + '" target="_blank" rel="noopener">Itinéraire ↗</a>' : '') + hoursBlock() + '</div>';
+    }
+    function contactSection(cls) {
+      if (!phone) return '';
+      return '<section class="contact' + (cls ? ' ' + cls : '') + '"><div><p class="lbl f-label">Contact</p><a class="contact-phone" href="' + telHref(phone) + '">' + esc(phone) + '</a></div><div class="contact-aside">' + (address ? '<p>' + esc(address) + '</p>' : '') + (hours ? '<p>' + esc(hours.split(/\n+/).filter(Boolean).slice(0, 2).join(' · ')) + '</p>' : '') + '</div></section>';
     }
 
-    var contactLines = '';
-    if (phone) contactLines += '<div class="contact-line">' + ICON.phone + '<a href="' + telHref(phone) + '">' + esc(phone) + '</a></div>';
-    if (address) contactLines += '<div class="contact-line">' + ICON.pin + '<span>' + esc(address) + '</span></div>';
-    if (hours) contactLines += '<div class="contact-line">' + ICON.clock + '<span>' + esc(hours).replace(/\n/g, '<br>') + '</span></div>';
+    var site, html;
+    site = '<div class="site v' + variant + ' m-' + model + '" style="' + siteStyle + '">';
 
-    var actionsHTML = '';
-    if (phone) actionsHTML += '<a class="btn-call" href="' + telHref(phone) + '">' + ICON.phone + '<span class="call-label"><small>Appeler</small><strong>' + esc(phone) + '</strong></span></a>';
-
-    var contactButtons = '';
-    if (phone) contactButtons += '<a class="btn-contact btn-white" href="' + telHref(phone) + '">' + ICON.phone + 'Appeler ' + esc(phone) + '</a>';
-    if (wa) contactButtons += '<a class="btn-contact btn-wa" href="' + waLink(phone) + '" target="_blank" rel="noopener">' + ICON.wa + 'Écrire sur WhatsApp</a>';
-
-    document.getElementById('app').innerHTML =
-      '<header class="topbar"><div class="wrap topbar-inner">' +
-        '<a class="brand" href="#top" aria-label="' + name + '"><span class="brand-mark">' + ICON[model] + '</span><span class="brand-name">' + name + '</span></a>' +
-        (phone ? '<a class="top-call" href="' + telHref(phone) + '">' + ICON.phone + 'Appeler</a>' : '') +
-      '</div></header>' +
-      '<main id="top">' +
-        '<section class="hero' + (hasTrust ? ' has-trust' : '') + '"><div class="wrap hero-inner">' +
-          '<div class="hero-copy">' +
-            '<span class="eyebrow"><span class="dot"></span>' + esc(cp.eyebrow(d.c || '')) + '</span>' +
-            '<h1>' + esc(cp.title(d.c || '')) + '</h1>' +
-            '<p class="lead">' + esc(cp.lead) + '</p>' +
-            '<div class="hero-actions">' + actionsHTML + '<a class="btn-ghost-hero" href="#services">Voir les services ↓</a></div>' +
-            trustInline +
-          '</div>' +
-          '<div class="hero-art"><div class="art-orb">' + ICON[model] + '</div></div>' +
-        '</div></section>' +
-        trustBand +
-        '<section class="section" id="services"><div class="wrap">' +
-          '<div class="section-head"><p class="kicker">' + esc(cp.servicesKicker) + '</p><h2>' + esc(cp.servicesTitle) + '</h2></div>' +
-          '<div class="services-grid">' + serviceCards + '</div>' +
-        '</div></section>' +
-        '<section class="section zone"><div class="wrap zone-grid">' +
-          '<div><p class="kicker">Zone d’intervention</p><h2>' + esc(cp.zoneTitle(d.c || '')) + '</h2><p class="section-lead">' + esc(cp.zoneText(d.c || '')) + (address ? ' Adresse : ' + esc(address) + '.' : '') + '</p></div>' +
-          '<div class="zone-visual"><div class="zone-rings"><span></span><span></span><span></span>' + ICON.pin + '</div><div class="zone-city">' + city + '</div></div>' +
-        '</div></section>' +
-        '<section class="contact"><div class="wrap contact-grid">' +
-          '<div><p class="kicker">Contact</p><h2>' + esc(cp.contactTitle) + '</h2><p class="contact-lead">' + esc(cp.contactLead) + '</p>' +
-            (phone ? '<a class="phone-big" href="' + telHref(phone) + '">' + ICON.phone + esc(phone) + '</a>' : '') +
-          '</div>' +
-          '<div class="contact-card"><div class="contact-actions">' + contactButtons + '</div><div class="contact-details">' + contactLines + '</div></div>' +
-        '</div></section>' +
-      '</main>' +
-      '<footer class="footer"><div class="wrap footer-inner"><span>© ' + new Date().getFullYear() + ' <strong>' + name + '</strong> · ' + city + '</span><span>Aperçu préparé par SiteChasseur</span></div></footer>';
+    if (variant === 0) {
+      html = site + headerHTML() + '<main id="top">' +
+        '<section class="hero"><div class="hero-copy"><p class="eyebrow">' + esc(eyebrow) + '</p><h1 class="hero-title">' + esc(title) + '</h1>' +
+        (lead ? '<p class="hero-lead">' + esc(lead) + '</p>' : '') +
+        '<div class="hero-cta">' + callBtn() + '<a class="tlink" href="#services">Voir les services</a><a class="tlink" href="#acces">Adresse</a></div>' + metaLine() + '</div>' +
+        '<div class="stamp" aria-hidden="true">' + ICON[model] + '<b>' + esc(trade) + '</b><span>' + esc(city) + '</span></div></section>' +
+        '<section class="services" id="services">' + secHead() + svcList() + '</section>' + proofHTML() +
+        '<section class="acces" id="acces">' + accesCopy() + '<div class="map-frame">' + mapHTML() + '</div></section>' +
+        contactSection('') + '</main>' + footerHTML() + callbarHTML() + '</div>';
+    } else if (variant === 1) {
+      var rail = '';
+      if (phone) rail += '<div><span class="rail-label">Téléphone</span><a class="rail-phone" href="' + telHref(phone) + '">' + esc(phone) + '</a></div>';
+      if (address) rail += '<div><span class="rail-label">Adresse</span><span class="rail-val">' + esc(address) + '</span></div>';
+      if (rating || rev) rail += '<div><span class="rail-label">Google</span><span class="rail-val">' + (rating ? rating + '/5' : '') + (rating && rev ? ' · ' : '') + (rev ? fmtInt(rev) + ' avis' : '') + '</span></div>';
+      html = site + headerHTML() + '<main id="top">' +
+        '<section class="hero"><div class="hero-main"><p class="eyebrow">' + esc(eyebrow) + '</p><h1 class="hero-title">' + esc(title) + '</h1>' +
+        (lead ? '<p class="hero-lead">' + esc(lead) + '</p>' : '') +
+        '<div class="hero-cta">' + callBtn() + '<a class="tlink" href="#services">Voir les services</a></div></div>' +
+        '<aside class="hero-rail">' + rail + '</aside></section>' +
+        (phone ? '<a class="band" href="' + telHref(phone) + '"><span class="band-label">Appeler</span><span class="band-phone">' + esc(phone) + '</span><span class="band-arrow">↗</span></a>' : '') +
+        '<section class="services" id="services">' + secHead() + svcList() + '</section>' + proofHTML() +
+        '<section class="acces" id="acces"><div class="map-frame">' + mapHTML() + '</div>' + accesCopy() + '</section>' +
+        contactSection('') + '</main>' + footerHTML() + callbarHTML() + '</div>';
+    } else {
+      html = site + headerHTML() + '<main id="top">' +
+        '<section class="hero"><div class="hero-side"><div><p class="eyebrow">' + esc(eyebrow) + '</p><div class="side-mark">' + ICON[model] + '</div></div>' +
+        '<div><div class="side-name">' + esc(name) + '</div><div class="side-trade">' + esc(trade) + (city ? ' · ' + esc(city) : '') + '</div></div></div>' +
+        '<div class="hero-main"><h1 class="hero-title">' + esc(title) + '</h1>' + (lead ? '<p class="hero-lead">' + esc(lead) + '</p>' : '') +
+        '<div class="hero-cta">' + callBtn() + '<a class="tlink" href="#services">Voir les services</a><a class="tlink" href="#acces">Adresse</a></div>' + metaLine() + '</div></section>' +
+        '<section class="services" id="services">' + secHead() + svcList() + '</section>' + proofHTML() +
+        '<section class="acces" id="acces">' + accesCopy() + '<div class="map-frame">' + mapHTML() + '</div></section>' +
+        contactSection('') + '</main>' + footerHTML() + callbarHTML() + '</div>';
+    }
+    document.getElementById('app').innerHTML = html;
   }
 
   function errorScreen() {
-    document.getElementById('app').innerHTML = '<div class="error-screen"><div class="box"><h1>Aperçu introuvable</h1><p>Ce lien ne contient pas d’aperçu valide. Demandez un nouveau lien.</p></div></div>';
+    document.body.style.background = '#F4EFE4';
+    document.getElementById('app').innerHTML = '<div style="min-height:80vh;display:flex;align-items:center;padding:24px;font-family:Georgia,serif"><div style="max-width:34rem"><p style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 14px">SiteChasseur</p><h1 style="font-size:2.4rem;line-height:1.05;margin:0 0 16px">Aperçu introuvable</h1><p style="margin:0;font-size:1.05rem">Ce lien ne contient pas d’aperçu valide. Demandez un nouveau lien.</p></div></div>';
   }
 
   var data = decodePayload();
